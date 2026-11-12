@@ -1,0 +1,63 @@
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;color:#26242b;background:#fff}
+.loader_bg{
+  position:fixed;
+  inset:0;
+  z-index:999999;
+  background:#fff;
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:1;
+  visibility:visible;
+  transition:opacity .45s ease,visibility .45s ease;
+}
+.loader_bg.fade-out{opacity:0;visibility:hidden;pointer-events:none}
+.loader{
+  border:0 solid transparent;
+  border-radius:50%;
+  width:250px;
+  height:250px;
+  margin:50px;
+  position:relative;
+  flex:0 0 auto;
+}
+.loader:before,.loader:after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  border:2px solid transparent;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+}
+.loader:before{
+  width:36px;height:36px;
+  border-top-color:#d99b94;
+  border-right-color:#d99b94;
+  animation:loader-spin .95s linear infinite;
+}
+.loader:after{
+  width:23px;height:23px;
+  border-bottom-color:#edc2bb;
+  border-left-color:#edc2bb;
+  animation:loader-spin .7s linear infinite reverse;
+}
+@keyframes loader-spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.website{min-height:100vh;max-width:1000px;margin:auto;padding:0 28px;display:flex;flex-direction:column}
+header{height:60px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee}
+header strong{font-size:13px;letter-spacing:.08em}
+nav{display:flex;gap:20px}nav a{font-size:11px;color:#666;text-decoration:none}
+.hero{min-height:410px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.eyebrow{font-size:10px;letter-spacing:.2em;color:#c37f75;font-weight:bold}
+h1{font-size:clamp(28px,5vw,44px);margin:8px 0}
+.hero p:not(.eyebrow),.about p{max-width:490px;color:#777;font-size:13px;line-height:1.8}
+button{border:0;background:#27242d;color:white;padding:11px 17px;border-radius:4px;font-size:11px;cursor:pointer}
+.about{text-align:center;padding:25px 10px 65px;border-top:1px solid #eee}
+.about h2{font-size:20px}
+.about p{margin:auto}
+footer{text-align:center;border-top:1px solid #eee;padding:18px;color:#999;font-size:10px}
+@media(max-width:500px){.website{padding:0 16px}nav{gap:10px}nav a{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
